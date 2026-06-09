@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatísticas de Futebol</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Calculadora de Estatísticas de Futebol ⚽</h1>
+
+    <input type="text" id="nome" placeholder="Nome do jogador">
+
+    <input type="number" id="jogos" placeholder="Número de jogos">
+
+    <input type="number" id="gols" placeholder="Número de gols">
+
+    <button onclick="calcular()">Calcular Média</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+
+            let nome = document.getElementById("nome").value;
+            let jogos = Number(document.getElementById("jogos").value);
+            let gols = Number(document.getElementById("gols").value);
+
+            if (jogos <= 0) {
+                document.getElementById("resultado").innerHTML =
+                    "Digite uma quantidade válida de jogos.";
+                return;
+            }
+
+            let media = (gols / jogos).toFixed(2);
+
+            document.getElementById("resultado").innerHTML =
+                `
+                <h3>${nome}</h3>
+                <p>Jogos: ${jogos}</p>
+                <p>Gols: ${gols}</p>
+                <p>Média de gols por jogo: ${media}</p>
+                `;
+        }
+    </script>
+
+</body>
+</html>
